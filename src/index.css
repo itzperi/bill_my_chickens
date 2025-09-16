@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 18%;
+
+    /* Card colors */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 18%;
+
+    /* Popover colors */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 18%;
+
+    /* Brand colors - Warm Yellow Primary */
+    --primary: 48 100% 52%;
+    --primary-foreground: 0 0% 18%;
+    --primary-hover: 48 100% 47%;
+
+    /* Secondary - Clean White */
+    --secondary: 0 0% 98%;
+    --secondary-foreground: 0 0% 18%;
+
+    /* Accent - Charcoal Gray */
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Muted colors */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 48 100% 52%;
+
+    /* Border radius */
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(48 100% 52%), hsl(45 100% 47%));
+    --gradient-hero: linear-gradient(135deg, hsl(48 100% 52%) 0%, hsl(45 100% 47%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(0 0% 98%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.06);
+    --shadow-medium: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -2px hsl(0 0% 0% / 0.05);
+    --shadow-large: 0 25px 50px -12px hsl(0 0% 0% / 0.25);
+
+    /* Sidebar colors */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 18%;
+    --sidebar-primary: 48 100% 52%;
+    --sidebar-primary-foreground: 0 0% 18%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 18%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 48 100% 52%;
+  }
+
+  .dark {
+    /* Base colors - Dark theme */
+    --background: 0 0% 9%;
+    --foreground: 0 0% 95%;
+
+    /* Card colors */
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+
+    /* Popover colors */
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Brand colors - Warm Yellow Primary */
+    --primary: 48 100% 52%;
+    --primary-foreground: 0 0% 9%;
+    --primary-hover: 48 100% 57%;
+
+    /* Secondary */
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    /* Accent */
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 95%;
+
+    /* Muted colors */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    /* Destructive */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 95%;
+
+    /* Borders and inputs */
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 48 100% 52%;
+
+    /* Sidebar colors */
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 48 100% 52%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 48 100% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins font-semibold;
+  }
+}
+
+@layer components {
+  /* Hero button variant */
+  .btn-hero {
+    @apply bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8 py-3 rounded-xl shadow-lg transition-all duration-200 hover:shadow-xl hover:scale-105;
+  }
+
+  .btn-hero-secondary {
+    @apply bg-white border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold px-8 py-3 rounded-xl shadow-lg transition-all duration-200 hover:shadow-xl hover:scale-105;
+  }
+
+  /* Feature card */
+  .feature-card {
+    @apply bg-white rounded-2xl p-8 shadow-soft hover:shadow-medium transition-all duration-300 hover:scale-105 border border-border;
+  }
+
+  /* Pricing card */
+  .pricing-card {
+    @apply bg-white rounded-2xl p-8 shadow-soft hover:shadow-medium transition-all duration-300 border border-border relative;
+  }
+
+  .pricing-card-featured {
+    @apply bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20 shadow-medium;
+  }
+
+  /* Testimonial card */
+  .testimonial-card {
+    @apply bg-white rounded-xl p-6 shadow-soft border border-border;
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Hero gradient */
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(48 100% 52%) 0%, hsl(45 100% 47%) 100%);
+  }
+}
